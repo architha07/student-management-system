@@ -1,0 +1,17 @@
+<form method="POST">
+    {% csrf_token %}
+
+    <select name="assignment_id">
+        {% for a in assignments %}
+        <option value="{{ a.id }}">{{ a.title }}</option>
+        {% endfor %}
+    </select>
+
+    <br><br>
+
+    <textarea name="content" placeholder="Your answer"></textarea>
+
+    <br><br>
+
+    <button type="submit">Submit</button>
+</form>
